@@ -1,20 +1,49 @@
-<body>
-  <header>
-    <h1><%= yield(:title).presence || "Ruby on Rails Tutorial Sample App" %></h1>
-  </header>
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= full_title(yield(:title)) %></title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
 
-  <main>
-    <%= yield %>
-  </main>
+    <!-- Estilos -->
+    <%= stylesheet_link_tag "application", media: "all", "data-turbo-track": "reload" %>
+    <!-- Scripts (importmap) -->
+    <%= javascript_importmap_tags %>
+  </head>
 
-  <footer>
-    <nav>
-      <ul>
-        <li><%= link_to "Home", home_path %></li>
-        <li><%= link_to "Help", help_path %></li>
-        <li><%= link_to "About", about_path %></li>
-        <li><%= link_to "Contact", contact_path %></li>
-      </ul>
-    </nav>
-  </footer>
-</body>
+  <body>
+    <header>
+      <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+          <%= link_to "Sample App", root_path, class: "navbar-brand" %>
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+              <%= link_to "Home", root_path, class: "nav-link", data: { 'turbo-track': 'reload' } %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "Help", help_path, class: "nav-link", data: { 'turbo-track': 'reload' } %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "About", about_path, class: "nav-link", data: { 'turbo-track': 'reload' } %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "Contact", contact_path, class: "nav-link", data: { 'turbo-track': 'reload' } %>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <div class="container" style="margin-top: 80px;">
+      <%= yield %>
+    </div>
+
+    <footer class="mt-5">
+      <div class="container">
+        <p class="text-muted text-center">
+          The Ruby on Rails Tutorial by Michael Hartl
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
